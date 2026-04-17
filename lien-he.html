@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Royale — Hoàn Tất Đơn Hàng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --p-bg: #FFF0F5; --p-dark: #D87093; --gold: #DAA520; --text: #4A4A4A; --white: #FFFFFF; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cormorant Garamond', serif; background: var(--p-bg); color: var(--text); }
+        
+        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 5%; display: flex; justify-content: space-between; z-index: 1000; background: rgba(255,240,245,0.9); backdrop-filter: blur(10px); }
+        .logo { color: var(--p-dark); text-decoration: none; font-size: 1.8rem; letter-spacing: 0.2em; text-transform: uppercase; }
+        .nav-links a { color: var(--text); text-decoration: none; margin-left: 2rem; font-family: 'Josefin Sans'; font-size: 0.8rem; text-transform: uppercase; }
+
+        .checkout-container { display: flex; gap: 4rem; padding: 10rem 8%; flex-wrap: wrap; }
+        .checkout-form { flex: 1; min-width: 350px; background: white; padding: 3rem; border-radius: 30px; box-shadow: 0 30px 60px rgba(216,112,147,0.1); }
+        .order-summary { flex: 0.8; min-width: 300px; background: rgba(216,112,147,0.05); padding: 3rem; border-radius: 30px; border: 1px dashed var(--p-dark); align-self: flex-start; }
+
+        h2 { font-size: 2.5rem; color: var(--p-dark); margin-bottom: 2rem; font-weight: 300; }
+        input, textarea { width: 100%; padding: 1.2rem; margin-bottom: 1.5rem; border: 1px solid #eee; border-radius: 10px; font-family: 'Josefin Sans'; outline: none; }
+        input:focus { border-color: var(--p-dark); }
+        
+        .btn-confirm { background: var(--p-dark); color: white; border: none; width: 100%; padding: 1.2rem; border-radius: 10px; font-family: 'Josefin Sans'; text-transform: uppercase; letter-spacing: 0.2em; cursor: pointer; transition: 0.3s; }
+        .btn-confirm:hover { background: var(--text); transform: scale(1.02); }
+
+        .order-item { display: flex; justify-content: space-between; margin-bottom: 1rem; font-family: 'Josefin Sans'; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Pink <span>Royale</span></a>
+    <div class="nav-links">
+        <a href="index.html">Trang Chủ</a>
+        <a href="bo-suu-tap.html">Thực Đơn</a>
+        <a href="nghe-thuat.html">Bí Quyết</a>
+        <a href="vi-theo-thang.html">Vị Theo Tháng</a>
+        <a href="lien-he.html" style="color:var(--p-dark)">Liên Hệ</a>
+    </div>
+</nav>
+
+<div class="checkout-container">
+    <div class="checkout-form">
+        <h2>Thông Tin <em>Giao Hàng</em></h2>
+        <form id="orderForm">
+            <input type="text" id="name" placeholder="Họ và tên khách hàng *" required>
+            <input type="text" id="phone" placeholder="Số điện thoại *" required>
+            <textarea id="address" rows="3" placeholder="Địa chỉ nhận kem chính xác *"></textarea>
+            <button type="submit" class="btn-confirm">Xác Nhận Đặt Kem</button>
+        </form>
+    </div>
+
+    <div class="order-summary">
+        <h2 style="font-size: 1.8rem;">Đơn Hàng</h2>
+        <div id="summary-list"></div>
+        <div style="border-top: 1px solid var(--p-dark); margin-top: 2rem; padding-top: 1.5rem;">
+            <p style="display:flex; justify-content:space-between; font-weight:bold; font-family:'Josefin Sans';">Tổng thanh toán: <span id="final-total" style="color:var(--p-dark);">0đ</span></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('pinkCart')) || [];
+    const list = document.getElementById('summary-list');
+    const totalElem = document.getElementById('final-total');
+
+    function renderSummary() {
+        if(cart.length === 0) {
+            list.innerHTML = "<p style='font-family:Josefin Sans; opacity:0.5;'>Chưa có kem nào trong giỏ.</p>";
+            return;
+        }
+        list.innerHTML = cart.map(item => `
+            <div class="order-item">
+                <span>${item.name}</span>
+                <span>${item.price.toLocaleString()}đ</span>
+            </div>
+        `).join('');
+        
+        let total = cart.reduce((sum, item) => sum + item.price, 0);
+        totalElem.innerText = total.toLocaleString() + 'đ';
+    }
+
+    document.getElementById('orderForm').onsubmit = function(e) {
+        e.preventDefault();
+        if(cart.length === 0) {
+            alert("Giỏ hàng đang trống, hãy chọn kem trước nhé!");
+            return;
+        }
+        alert("Cảm ơn " + document.getElementById('name').value + "! Pink Royale đã nhận đơn hàng và sẽ sớm giao đến bạn.");
+        localStorage.removeItem('pinkCart');
+        window.location.href = "index.html";
+    };
+
+    renderSummary();
+</script>
+</body>
+</html>
